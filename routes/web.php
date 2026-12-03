@@ -1,0 +1,75 @@
+<?php
+
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BrandController;
+use App\Http\Controllers\CareerController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IndustryController;
+use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TestimonialController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/about', AboutController::class)->name('about');
+
+Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/services/{categorySlug}', [ServiceController::class, 'category'])->name('services.category');
+Route::get('/services/{categorySlug}/{serviceSlug}', [ServiceController::class, 'show'])->name('services.show');
+
+Route::get('/industries', [IndustryController::class, 'index'])->name('industries.index');
+Route::get('/industries/{slug}', [IndustryController::class, 'show'])->name('industries.show');
+
+Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
+Route::get('/portfolio/{slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
+
+Route::get('/brands', [BrandController::class, 'index'])->name('brands.index');
+Route::get('/brands/{slug}', [BrandController::class, 'show'])->name('brands.show');
+
+Route::get('/clients', ClientController::class)->name('clients');
+Route::get('/testimonials', TestimonialController::class)->name('testimonials');
+Route::get('/team', TeamController::class)->name('team');
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
+Route::get('/careers', [CareerController::class, 'index'])->name('careers.index');
+Route::get('/careers/{slug}', [CareerController::class, 'show'])->name('careers.show');
+Route::post('/careers/{slug}/apply', [CareerController::class, 'apply'])
+    ->middleware('throttle:3,10')->name('careers.apply');
+
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::get('/events/{slug}', [EventController::class, 'show'])->name('events.show');
+
+Route::get('/contact', [EnquiryController::class, 'contact'])->name('contact');
+Route::post('/contact', [EnquiryController::class, 'store'])
+    ->defaults('source', 'contact')->middleware('throttle:5,10')->name('contact.store');
+
+Route::get('/get-a-quote', [EnquiryController::class, 'quote'])->name('quote');
+Route::post('/get-a-quote', [EnquiryController::class, 'store'])
+    ->defaults('source', 'quote')->middleware('throttle:5,10')->name('quote.store');
+
+Route::post('/newsletter', [NewsletterController::class, 'store'])
+    ->middleware('throttle:5,10')->name('newsletter.store');
+
+Route::get('/privacy-policy', [PageController::class, 'show'])
+    ->defaults('slug', 'privacy-policy')->name('privacy');
+Route::get('/terms-and-conditions', [PageController::class, 'show'])
+    ->defaults('slug', 'terms-and-conditions')->name('terms');
+
+// Admin panel (login, dashboard and, later, all management modules).
+require __DIR__ . '/admin.php';
+
+// Design system preview: local development only.
+if (app()->environment('local')) {
+    Route::view('/design-system', 'design-system')->name('design-system');
+}
+// Unknown URLs: run through the web middleware so the 404 page has sessions, CSRF and $errors.
+Route::fallback(fn() => abort(404));
