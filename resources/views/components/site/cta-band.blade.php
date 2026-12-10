@@ -1,6 +1,6 @@
 @props([
-'title' => 'Let’s Build Something Great Together.',
-'text' => 'Tell us about your requirement and our team will get back to you.',
+'title' => \App\Models\WebsiteSetting::get('cta_title', \App\Support\SiteDefaults::CTA_TITLE),
+'text' => \App\Models\WebsiteSetting::get('cta_text', \App\Support\SiteDefaults::CTA_TEXT),
 'primaryLabel' => 'Get a Free Consultation',
 'primaryUrl' => '/get-a-quote',
 'secondaryLabel' => 'Discuss Your Project',

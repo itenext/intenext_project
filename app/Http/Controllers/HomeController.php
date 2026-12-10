@@ -11,6 +11,7 @@ use App\Models\ServiceCategory;
 use App\Models\Statistic;
 use App\Models\Testimonial;
 use App\Models\WebsiteSetting;
+use App\Support\SiteDefaults;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -18,21 +19,10 @@ class HomeController extends Controller
     public function index(): View
     {
         $hero = [
-            'title' => WebsiteSetting::get('hero_title', 'Building Digital Bihar.'),
-            'subtitle' => WebsiteSetting::get(
-                'hero_subtitle',
-                'Empowering businesses, institutions and organisations with innovative software, digital solutions and strategic marketing.'
-            ),
-            'text' => WebsiteSetting::get(
-                'hero_text',
-                'From custom software development to digital marketing, we help businesses transform ideas into powerful digital experiences.'
-            ),
+            'title' => WebsiteSetting::get('hero_title', SiteDefaults::HERO_TITLE),
+            'subtitle' => WebsiteSetting::get('hero_subtitle', SiteDefaults::HERO_SUBTITLE),
+            'text' => WebsiteSetting::get('hero_text', SiteDefaults::HERO_TEXT),
         ];
-
-        $aboutText = WebsiteSetting::get(
-            'about_text',
-            'Intenext Solutions is a technology and digital transformation company based in Patna, Bihar, established in 2013. Our mission is to empower businesses, educational institutions, government organisations, startups and enterprises with innovative technology, software solutions and digital marketing services.'
-        );
 
         $serviceCategories = ServiceCategory::active()
             ->with(['services' => fn($q) => $q->where('is_active', true)->orderBy('sort_order')])
@@ -40,7 +30,7 @@ class HomeController extends Controller
 
         return view('home', [
             'hero' => $hero,
-            'aboutText' => $aboutText,
+            'aboutText' => WebsiteSetting::get('about_text', SiteDefaults::ABOUT_TEXT),
             'stats' => Statistic::visible()->get(),
             'serviceCategories' => $serviceCategories,
             'industries' => Industry::active()->get(),

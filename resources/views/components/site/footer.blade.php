@@ -1,5 +1,5 @@
 @php
-$services = config('intenext.services');
+$services = \App\Support\Nav::serviceCategories();
 $social = array_filter(config('intenext.social'));
 @endphp
 
@@ -12,7 +12,7 @@ $social = array_filter(config('intenext.social'));
                     width="72" height="72" loading="lazy" class="h-16 w-16 object-contain">
             </a>
             <p class="mt-5 text-sm leading-relaxed">
-                {{ config('intenext.name') }} is a software development, IT solutions and digital marketing company in Patna, Bihar, serving businesses, institutions and organisations since {{ config('intenext.established') }}.
+                {{ \App\Models\WebsiteSetting::get('footer_text', \App\Support\SiteDefaults::footerText()) }}
             </p>
             <p class="mt-4 text-sm font-semibold text-white">{{ config('intenext.statement') }}</p>
             <div class="mt-6">

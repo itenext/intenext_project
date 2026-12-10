@@ -2,6 +2,7 @@
 
 @section('title', $service->meta_title ?: $service->name . ' | ' . $category->name . ' | Intenext Solutions')
 @section('meta_description', $service->meta_description ?: ($service->short_description ?: $service->name . ' from Intenext Solutions, a Patna-based technology company serving businesses across Bihar.'))
+@section('og_image', $service->image ? asset('storage/' . $service->image) : '')
 
 @push('head')
 @if(blank($service->description) && blank($service->features))
@@ -42,6 +43,10 @@ $schema = array_filter([
     <div class="container-x grid gap-12 lg:grid-cols-3">
 
         <div class="lg:col-span-2">
+            @if($service->image)
+            <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->name }}"
+                class="mb-8 w-full rounded-2xl border border-slate-200/70 object-cover">
+            @endif
             @if($service->description)
             <div class="prose-content">
                 {!! \Illuminate\Support\Str::markdown($service->description, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}

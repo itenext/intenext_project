@@ -56,21 +56,15 @@
         <div class="mt-12 grid gap-6 md:grid-cols-3">
             <div class="card reveal">
                 <h3 class="text-lg font-bold">Our Mission</h3>
-                <p class="mt-3 text-sm leading-relaxed text-muted">
-                    To empower businesses, educational institutions, government organisations, startups and enterprises with innovative technology, software solutions and digital marketing services.
-                </p>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{{ $mission }}</p>
             </div>
             <div class="card reveal">
                 <h3 class="text-lg font-bold">Our Aim</h3>
-                <p class="mt-3 text-sm leading-relaxed text-muted">
-                    To be a trusted technology and digital transformation company across Bihar, building a stronger digital future for the state.
-                </p>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{{ $aim }}</p>
             </div>
             <div class="card reveal">
                 <h3 class="text-lg font-bold">Who We Serve</h3>
-                <p class="mt-3 text-sm leading-relaxed text-muted">
-                    Organisations in all 38 districts of Bihar, with a special focus on Patna.
-                </p>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{{ $serves }}</p>
             </div>
         </div>
     </div>

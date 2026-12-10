@@ -2,6 +2,7 @@
 
 @section('title', $category->meta_title ?: $category->name . ' | Intenext Solutions')
 @section('meta_description', $category->meta_description ?: ($category->short_description ?: 'Explore ' . $category->name . ' from Intenext Solutions, a technology company in Patna, Bihar.'))
+@section('og_image', $category->image ? asset('storage/' . $category->image) : '')
 
 @section('content')
 <x-site.page-header :title="$category->name" :subtitle="$category->short_description"
@@ -11,12 +12,18 @@
     </x-slot:actions>
 </x-site.page-header>
 
-@if($category->description)
+@if($category->image || $category->description)
 <section class="section pb-0">
     <div class="container-x">
+        @if($category->image)
+        <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}"
+            class="mb-8 aspect-[21/9] w-full max-w-4xl rounded-2xl border border-slate-200/70 object-cover">
+        @endif
+        @if($category->description)
         <div class="prose-content max-w-3xl">
             {!! \Illuminate\Support\Str::markdown($category->description, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}
         </div>
+        @endif
     </div>
 </section>
 @endif
@@ -28,6 +35,11 @@
         <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach($category->services as $service)
             <a href="{{ route('services.show', [$category->slug, $service->slug]) }}" class="card reveal group flex flex-col">
+                @if($service->image)
+                <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->name }}"
+                    width="640" height="360" loading="lazy"
+                    class="-mx-6 -mt-6 mb-5 aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-2xl object-cover">
+                @endif
                 <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent transition group-hover:bg-brand group-hover:text-white">
                     <i data-lucide="{{ $service->icon ?: ($category->icon ?: 'sparkles') }}" class="h-5 w-5"></i>
                 </span>

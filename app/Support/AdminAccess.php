@@ -15,14 +15,16 @@ class AdminAccess
     ];
 
     /**
-     * The 22 admin modules. When a module gets built, give it a route named
+     * The admin modules. When a module gets built, give it a route named
      * "admin.<key>.index" and it switches on in the sidebar automatically.
      */
     public const MODULES = [
         'dashboard' => ['label' => 'Dashboard', 'icon' => 'layout-dashboard', 'group' => 'Overview'],
 
         'homepage' => ['label' => 'Homepage', 'icon' => 'layout-template', 'group' => 'Website Content'],
-        'about' => ['label' => 'About & Pages', 'icon' => 'info', 'group' => 'Website Content'],
+        'about' => ['label' => 'About', 'icon' => 'info', 'group' => 'Website Content'],
+        'pages' => ['label' => 'Pages', 'icon' => 'file-text', 'group' => 'Website Content'],
+        'locations' => ['label' => 'Locations', 'icon' => 'map-pin', 'group' => 'Website Content'],
         'services' => ['label' => 'Services', 'icon' => 'briefcase', 'group' => 'Website Content'],
         'industries' => ['label' => 'Industries', 'icon' => 'factory', 'group' => 'Website Content'],
         'portfolio' => ['label' => 'Portfolio', 'icon' => 'folder-kanban', 'group' => 'Website Content'],
@@ -60,6 +62,8 @@ class AdminAccess
             'editor' => in_array($module, [
                 'homepage',
                 'about',
+                'pages',
+                'locations',
                 'services',
                 'industries',
                 'portfolio',

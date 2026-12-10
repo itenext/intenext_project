@@ -39,12 +39,13 @@ class Blog extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
-    /** Published and already due (supports scheduled posts). */
+    /** Published, already due (supports scheduled posts) and inside an active category. */
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', 'published')
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
+            ->whereHas('category', fn($q) => $q->where('is_active', true))
             ->orderByDesc('published_at');
     }
 }

@@ -41,9 +41,10 @@ class Media extends Model
         return $this->belongsTo(User::class, 'uploaded_by');
     }
 
+    /** Built from the current request host, so it works on every local and live address. */
     public function getUrlAttribute(): string
     {
-        return Storage::disk($this->disk)->url($this->path);
+        return asset('storage/' . $this->path);
     }
 
     /** Delete the database row AND the file on disk together (no orphan files). */

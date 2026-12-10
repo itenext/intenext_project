@@ -12,10 +12,13 @@ export default defineConfig({
         tailwindcss(),
     ],
     server: {
-        host: 'localhost',
+        host: '0.0.0.0', // 'localhost' ko hata kar '0.0.0.0' kiya gaya hai
         port: 5173,
         strictPort: true,
         cors: true,
+        hmr: {
+            // host: '192.168.1.7', // Yahan apna computer ka IPv4 address dalein
+        },
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },

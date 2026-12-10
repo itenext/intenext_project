@@ -9,17 +9,10 @@ class EventController extends Controller
 {
     public function index(): View
     {
-        $upcoming = Event::upcoming()->with('brand')->get();
-
-        $past = Event::active()
-            ->whereNotNull('start_date')
-            ->where('start_date', '<', now())
-            ->with('brand')
-            ->orderByDesc('start_date')
-            ->limit(12)
-            ->get();
-
-        return view('events.index', compact('upcoming', 'past'));
+        return view('events.index', [
+            'upcoming' => Event::upcoming()->with('brand')->get(),
+            'past' => Event::past()->with('brand')->limit(12)->get(),
+        ]);
     }
 
     public function show(string $slug): View

@@ -12,6 +12,11 @@ return [
     'whatsapp' => env('INTENEXT_WHATSAPP'), // digits only, with country code, e.g. 91XXXXXXXXXX
     'address'  => env('INTENEXT_ADDRESS', 'Patna, Bihar, India'),
     'map_embed' => env('INTENEXT_MAP_EMBED'), // src of the Google Maps "Embed a map" iframe
+    'notify_email' => env('INTENEXT_NOTIFY_EMAIL', env('INTENEXT_EMAIL')), // new enquiry alerts go here
+
+    'ga_id' => env('INTENEXT_GA_ID'),                       // Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
+    'gsc_verification' => env('INTENEXT_GSC_VERIFICATION'), // Search Console "HTML tag" content value
+    'geo' => ['lat' => 25.6047518, 'lng' => 85.0872134],    // taken from your Google Maps embed
 
     'social' => [
         'Facebook'  => env('INTENEXT_FACEBOOK'),

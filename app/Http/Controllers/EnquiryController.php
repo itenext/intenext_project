@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewEnquiryNotification;
 use App\Models\Enquiry;
 use App\Models\Location;
 use App\Models\Service;
@@ -9,6 +10,7 @@ use App\Models\ServiceCategory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class EnquiryController extends Controller
@@ -29,7 +31,7 @@ class EnquiryController extends Controller
     public function quote(Request $request): View
     {
         // /get-a-quote?service=crm-erp pre-selects that service.
-        $selectedService = filled($request->query('service'))
+        $selectedService = filled($request->query('service')) && is_string($request->query('service'))
             ? Service::active()->where('slug', $request->query('service'))->value('id')
             : null;
 
@@ -69,7 +71,27 @@ class EnquiryController extends Controller
             'note' => 'Enquiry received through the website (' . $source . ' form).',
         ]);
 
+        $this->notifyTeam($enquiry);
+
         return $this->thanks($source);
+    }
+
+    /** Email the team AFTER the response is sent. A mail problem never breaks the form. */
+    private function notifyTeam(Enquiry $enquiry): void
+    {
+        $to = config('intenext.notify_email');
+
+        if (! $to) {
+            return;
+        }
+
+        defer(function () use ($enquiry, $to) {
+            try {
+                Mail::to($to)->send(new NewEnquiryNotification($enquiry->loadMissing('service')));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        });
     }
 
     private function thanks(string $source): RedirectResponse

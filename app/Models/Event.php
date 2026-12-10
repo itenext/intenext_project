@@ -44,12 +44,23 @@ class Event extends Model
         return $query->where('is_active', true);
     }
 
+    /** Not finished yet: no date set, or the end date (or start date, if there is no end) is still ahead. */
     public function scopeUpcoming(Builder $query): Builder
     {
         return $query->where('is_active', true)
             ->where(function (Builder $q) {
-                $q->whereNull('start_date')->orWhere('start_date', '>=', now());
+                $q->whereNull('start_date')
+                    ->orWhereRaw('COALESCE(end_date, start_date) >= ?', [now()]);
             })
             ->orderBy('start_date');
+    }
+
+    /** Finished events, newest first. */
+    public function scopePast(Builder $query): Builder
+    {
+        return $query->where('is_active', true)
+            ->whereNotNull('start_date')
+            ->whereRaw('COALESCE(end_date, start_date) < ?', [now()])
+            ->orderByDesc('start_date');
     }
 }

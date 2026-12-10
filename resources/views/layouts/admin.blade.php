@@ -79,10 +79,14 @@
                     View website
                 </a>
 
-                <div class="hidden text-right sm:block">
-                    <p class="text-sm font-semibold leading-tight text-brand-deep">{{ $adminUser->name }}</p>
-                    <p class="text-xs text-muted">{{ \App\Support\AdminAccess::roleLabel($adminUser->role) }}</p>
-                </div>
+                <a href="{{ route('admin.account.edit') }}" title="My Account" class="hidden text-right transition hover:opacity-80 sm:block">
+                    <span class="block text-sm font-semibold leading-tight text-brand-deep">{{ $adminUser->name }}</span>
+                    <span class="block text-xs text-muted">{{ \App\Support\AdminAccess::roleLabel($adminUser->role) }}</span>
+                </a>
+                <a href="{{ route('admin.account.edit') }}" aria-label="My Account"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-brand sm:hidden">
+                    <i data-lucide="user" class="h-5 w-5"></i>
+                </a>
 
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf

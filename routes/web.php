@@ -9,10 +9,14 @@ use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IndustryController;
+use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
@@ -48,6 +52,9 @@ Route::post('/careers/{slug}/apply', [CareerController::class, 'apply'])
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{slug}', [EventController::class, 'show'])->name('events.show');
 
+Route::get('/locations', [LocationController::class, 'index'])->name('locations.index');
+Route::get('/locations/{slug}', [LocationController::class, 'show'])->name('locations.show');
+
 Route::get('/contact', [EnquiryController::class, 'contact'])->name('contact');
 Route::post('/contact', [EnquiryController::class, 'store'])
     ->defaults('source', 'contact')->middleware('throttle:5,10')->name('contact.store');
@@ -64,6 +71,9 @@ Route::get('/privacy-policy', [PageController::class, 'show'])
 Route::get('/terms-and-conditions', [PageController::class, 'show'])
     ->defaults('slug', 'terms-and-conditions')->name('terms');
 
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', RobotsController::class)->name('robots');
+
 // Admin panel (login, dashboard and, later, all management modules).
 require __DIR__ . '/admin.php';
 
@@ -71,5 +81,12 @@ require __DIR__ . '/admin.php';
 if (app()->environment('local')) {
     Route::view('/design-system', 'design-system')->name('design-system');
 }
-// Unknown URLs: run through the web middleware so the 404 page has sessions, CSRF and $errors.
+
+// SEO landing pages such as /software-company-in-patna. MUST stay last:
+// it matches any single-segment URL, and unknown ones end in a normal 404.
+Route::get('/{slug}', LandingPageController::class)
+    ->where('slug', '[a-z0-9-]+')
+    ->name('landing.show');
+
+// Unknown multi-segment URLs: run through the web middleware so the 404 page has sessions and CSRF.
 Route::fallback(fn() => abort(404));

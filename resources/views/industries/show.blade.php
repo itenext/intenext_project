@@ -2,8 +2,13 @@
 
 @section('title', $industry->meta_title ?: 'Software & Digital Solutions for ' . $industry->name . ' | Intenext Solutions')
 @section('meta_description', $industry->meta_description ?: ($industry->short_description ?: 'Intenext Solutions works with organisations in the ' . $industry->name . ' sector across Bihar.'))
+@section('og_image', $industry->image ? asset('storage/' . $industry->image) : '')
 
 @push('head')
+@if($industry->image)
+<img src="{{ asset('storage/' . $industry->image) }}" alt="{{ $industry->name }}"
+    class="mb-8 aspect-[21/9] w-full max-w-4xl rounded-2xl border border-slate-200/70 object-cover">
+@endif
 @if(blank($industry->description))
 {{-- No real content yet: keep this page out of search results until it is written. --}}
 <meta name="robots" content="noindex,follow">

@@ -14,6 +14,37 @@ $mapSrc = \Illuminate\Support\Str::startsWith($embed, 'https://www.google.com/ma
 $directions = 'https://www.google.com/maps/dir/?api=1&destination=' . urlencode(config('intenext.address'));
 @endphp
 
+@push('head')
+@php
+$schema = array_filter([
+'@context' => 'https://schema.org',
+'@type' => 'ProfessionalService',
+'name' => config('intenext.name'),
+'url' => url('/'),
+'image' => asset('images/logo/intenext-logo.webp'),
+'telephone' => config('intenext.phone'),
+'email' => config('intenext.email'),
+'address' => [
+'@type' => 'PostalAddress',
+'streetAddress' => config('intenext.address'),
+'addressLocality' => 'Patna',
+'addressRegion' => 'Bihar',
+'addressCountry' => 'IN',
+],
+'geo' => [
+'@type' => 'GeoCoordinates',
+'latitude' => config('intenext.geo.lat'),
+'longitude' => config('intenext.geo.lng'),
+],
+'areaServed' => ['@type' => 'State', 'name' => 'Bihar'],
+]);
+@endphp
+<script type="application/ld+json">
+    {
+        !!json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!
+    }
+</script>
+@endpush
 @section('content')
 <x-site.page-header title="Contact Us"
     subtitle="Tell us about your project. We work with organisations across all 38 districts of Bihar."

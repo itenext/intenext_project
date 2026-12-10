@@ -13,6 +13,11 @@
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @forelse($industries as $industry)
             <a href="{{ route('industries.show', $industry->slug) }}" class="card reveal group flex flex-col">
+                @if($industry->image)
+                <img src="{{ asset('storage/' . $industry->image) }}" alt="{{ $industry->name }}"
+                    width="640" height="360" loading="lazy"
+                    class="-mx-6 -mt-6 mb-5 aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-2xl object-cover">
+                @endif
                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent transition group-hover:bg-brand group-hover:text-white">
                     <i data-lucide="{{ $industry->icon ?: 'sparkles' }}" class="h-6 w-6"></i>
                 </span>

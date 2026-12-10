@@ -1,11 +1,12 @@
 @php
-$services = config('intenext.services');
+$services = \App\Support\Nav::serviceCategories();
 $links = [
 ['About', '/about', 'about*'],
 ['Industries', '/industries', 'industries*'],
 ['Portfolio', '/portfolio', 'portfolio*'],
 ['Brands', '/brands', 'brands*'],
 ['Blog', '/blog', 'blog*'],
+['Careers', '/careers', 'careers*'],
 ];
 @endphp
 
