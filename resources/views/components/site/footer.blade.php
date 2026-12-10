@@ -35,7 +35,7 @@ $social = array_filter(config('intenext.social'));
         <div>
             <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Quick Links</h3>
             <ul class="mt-5 space-y-3 text-sm">
-                @foreach([['About Us','/about'],['Industries','/industries'],['Portfolio','/portfolio'],['Our Brands & Initiatives','/brands'],['Our Clients','/clients'],['Testimonials','/testimonials'],['Our Team','/team'],['Blog & Insights','/blog'],['Careers','/careers'],['Events','/events'],['Contact Us','/contact']] as [$label, $href])
+                @foreach([['About Us','/about'],['Industries','/industries'],['Portfolio','/portfolio'],['Courses & Programs','/courses'],['Our Brands & Initiatives','/brands'],['Our Clients','/clients'],['Testimonials','/testimonials'],['Our Team','/team'],['Blog & Insights','/blog'],['Careers','/careers'],['Events','/events'],['Contact Us','/contact']] as [$label, $href])
                 <li><a href="{{ $href }}" class="transition hover:text-white">{{ $label }}</a></li>
                 @endforeach
             </ul>

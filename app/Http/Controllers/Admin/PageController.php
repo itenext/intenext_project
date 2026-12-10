@@ -49,6 +49,14 @@ class PageController extends Controller
         'robots',
         'api',
         'up',
+        'courses',
+        'student',
+        'students',
+        'certificate',
+        'certificates',
+        'verify',
+        'payment',
+        'payments',
     ];
 
     public function index(): View

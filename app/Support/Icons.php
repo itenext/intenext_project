@@ -34,6 +34,14 @@ class Icons
         'star' => 'Star',
         'map-pin' => 'Location',
         'message-circle' => 'Chat',
+        'award' => 'Award / Certificate',
+        'book-open' => 'Book',
+        'calendar' => 'Calendar',
+        'clock' => 'Clock',
+        'cloud' => 'Cloud',
+        'compass' => 'Compass / Guidance',
+        'trending-up' => 'Growth / Analytics',
+        'video' => 'Video',
     ];
 
     public static function keys(): array

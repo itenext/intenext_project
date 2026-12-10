@@ -1,10 +1,11 @@
 import {
     createIcons,
-    ArrowRight, ArrowUp, BadgeCheck, Building2, Check, ChevronDown, Code,
-    ExternalLink, Factory, Globe, GraduationCap, HandHeart, HeartPulse, Hotel,
-    Landmark, Layers, LifeBuoy, Mail, MapPin, Megaphone, Menu, MessageCircle,
-    Palette, Phone, Quote, Radio, Rocket, ShieldCheck, ShoppingCart, Sparkles,
-    Sprout, Star, Store, Users, X,
+    ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, Check,
+    ChevronDown, Clock, Cloud, Code, Compass, ExternalLink, Factory, Globe,
+    GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
+    MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
+    ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
+    Video, X,
 } from 'lucide';
 
 document.documentElement.classList.add('js');
@@ -15,11 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Icons: <i data-lucide="arrow-right"></i>
     createIcons({
         icons: {
-            ArrowRight, ArrowUp, BadgeCheck, Building2, Check, ChevronDown, Code,
-            ExternalLink, Factory, Globe, GraduationCap, HandHeart, HeartPulse, Hotel,
-            Landmark, Layers, LifeBuoy, Mail, MapPin, Megaphone, Menu, MessageCircle,
-            Palette, Phone, Quote, Radio, Rocket, ShieldCheck, ShoppingCart, Sparkles,
-            Sprout, Star, Store, Users, X,
+            ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, Check,
+            ChevronDown, Clock, Cloud, Code, Compass, ExternalLink, Factory, Globe,
+            GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
+            MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
+            ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
+            Video, X,
         },
     });
 

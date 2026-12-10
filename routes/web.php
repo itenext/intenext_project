@@ -5,6 +5,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CareerController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
@@ -27,6 +28,14 @@ Route::get('/about', AboutController::class)->name('about');
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{categorySlug}', [ServiceController::class, 'category'])->name('services.category');
 Route::get('/services/{categorySlug}/{serviceSlug}', [ServiceController::class, 'show'])->name('services.show');
+
+// Courses & Programs
+Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/courses/certification', [CourseController::class, 'certificationIndex'])->name('courses.certification.index');
+Route::get('/courses/certification/{slug}', [CourseController::class, 'certificationShow'])->name('courses.certification.show');
+Route::get('/courses/training', [CourseController::class, 'trainingIndex'])->name('courses.training.index');
+Route::get('/courses/training/{slug}', [CourseController::class, 'trainingShow'])->name('courses.training.show');
+Route::get('/courses/workshops', [CourseController::class, 'workshops'])->name('courses.workshops');
 
 Route::get('/industries', [IndustryController::class, 'index'])->name('industries.index');
 Route::get('/industries/{slug}', [IndustryController::class, 'show'])->name('industries.show');
@@ -74,7 +83,7 @@ Route::get('/terms-and-conditions', [PageController::class, 'show'])
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/robots.txt', RobotsController::class)->name('robots');
 
-// Admin panel (login, dashboard and, later, all management modules).
+// Admin panel (login, dashboard and all management modules).
 require __DIR__ . '/admin.php';
 
 // Design system preview: local development only.

@@ -6,6 +6,7 @@ use App\Models\Blog;
 use App\Models\Brand;
 use App\Models\Career;
 use App\Models\Client;
+use App\Models\Course;
 use App\Models\Event;
 use App\Models\Industry;
 use App\Models\Location;
@@ -44,6 +45,15 @@ class SitemapController extends Controller
         $add('/');
         foreach (['about', 'services.index', 'industries.index', 'contact', 'quote'] as $name) {
             $add(route($name, [], false));
+        }
+        // Courses & Programs
+        foreach (['courses.index', 'courses.certification.index', 'courses.training.index', 'courses.workshops'] as $name) {
+            $add(route($name, [], false));
+        }
+        foreach (Course::published()->get() as $course) {
+            if ($course->has_content) {
+                $add(route($course->type === 'certification' ? 'courses.certification.show' : 'courses.training.show', $course->slug, false), $course->updated_at);
+            }
         }
 
         // Services: categories always; a service only once it has real content.
