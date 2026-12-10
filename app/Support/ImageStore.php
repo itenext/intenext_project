@@ -30,8 +30,9 @@ class ImageStore
         'industries',
         'events',
         'seo',
+        'courses',
+        'workshops',
     ];
-
     private const TYPES = [
         IMAGETYPE_JPEG => 'jpeg',
         IMAGETYPE_PNG => 'png',

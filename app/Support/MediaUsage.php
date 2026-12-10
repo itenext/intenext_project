@@ -19,6 +19,7 @@ class MediaUsage
         ['blogs', 'featured_image', 'title', 'Blog image'],
         ['events', 'image', 'title', 'Event image'],
         ['seo_settings', 'og_image', 'page_key', 'SEO share image'],
+        ['courses', 'thumbnail', 'title', 'Course thumbnail'],
     ];
 
     /** Long text fields where an image link may have been written inside the content. */
@@ -34,6 +35,8 @@ class MediaUsage
         ['events', 'description', 'title', 'Event'],
         ['pages', 'content', 'title', 'Page'],
         ['locations', 'content', 'name', 'Location'],
+        ['courses', 'overview', 'title', 'Course overview'],
+        ['courses', 'syllabus', 'title', 'Course syllabus'],
     ];
 
     /** Human-readable list of every place this image path is used. Empty = safe to delete. */

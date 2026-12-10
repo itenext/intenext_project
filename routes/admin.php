@@ -31,6 +31,9 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Middleware\AdminModule;
 use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\PricingController;
+use App\Http\Controllers\Admin\WorkshopController;
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::redirect('/', '/admin/dashboard');
@@ -183,6 +186,30 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Events
         Route::middleware(AdminModule::class . ':events')->group(function () {
             Route::resource('events', EventController::class)->except('show');
+        });
+        // Courses & Programs: courses (certification and training), pricing and college workshops.
+        Route::middleware(AdminModule::class . ':courses')->group(function () {
+            Route::patch('courses/{course}/toggle', [CourseController::class, 'toggle'])->name('courses.toggle');
+            Route::resource('courses', CourseController::class)->except('show');
+        });
+
+        // Pricing: Super Admin and Admin only (see AdminAccess).
+        Route::middleware(AdminModule::class . ':pricing')->group(function () {
+            Route::get('pricing', [PricingController::class, 'index'])->name('pricing.index');
+            Route::put('pricing', [PricingController::class, 'update'])->name('pricing.update');
+        });
+
+        // College workshop topics and packages.
+        Route::middleware(AdminModule::class . ':workshops')->group(function () {
+            Route::get('workshops', [WorkshopController::class, 'index'])->name('workshops.index');
+
+            Route::post('workshops/topics', [WorkshopController::class, 'storeTopic'])->name('workshops.topics.store');
+            Route::put('workshops/topics/{topic}', [WorkshopController::class, 'updateTopic'])->name('workshops.topics.update');
+            Route::delete('workshops/topics/{topic}', [WorkshopController::class, 'destroyTopic'])->name('workshops.topics.destroy');
+
+            Route::post('workshops/packages', [WorkshopController::class, 'storePackage'])->name('workshops.packages.store');
+            Route::put('workshops/packages/{package}', [WorkshopController::class, 'updatePackage'])->name('workshops.packages.update');
+            Route::delete('workshops/packages/{package}', [WorkshopController::class, 'destroyPackage'])->name('workshops.packages.destroy');
         });
 
         // Admin users (Super Admin only). Users are never deleted, only deactivated.

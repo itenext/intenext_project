@@ -39,6 +39,10 @@ class AdminAccess
         'applications' => ['label' => 'Job Applications', 'icon' => 'file-text', 'group' => 'Blog & Careers'],
         'events' => ['label' => 'Events', 'icon' => 'calendar', 'group' => 'Blog & Careers'],
 
+        'courses' => ['label' => 'Courses', 'icon' => 'graduation-cap', 'group' => 'Courses & Programs'],
+        'pricing' => ['label' => 'Course Pricing', 'icon' => 'indian-rupee', 'group' => 'Courses & Programs'],
+        'workshops' => ['label' => 'College Workshops', 'icon' => 'building-2', 'group' => 'Courses & Programs'],
+
         'enquiries' => ['label' => 'Enquiries', 'icon' => 'inbox', 'group' => 'Leads'],
         'leads' => ['label' => 'Lead Pipeline', 'icon' => 'trending-up', 'group' => 'Leads'],
 
@@ -59,6 +63,7 @@ class AdminAccess
         return match ($role) {
             'super_admin' => true,
             'admin' => ! in_array($module, ['settings', 'users', 'logs'], true),
+            // Editors manage content but never prices (no "pricing" module here).
             'editor' => in_array($module, [
                 'homepage',
                 'about',
@@ -74,6 +79,8 @@ class AdminAccess
                 'blogs',
                 'blog_categories',
                 'events',
+                'courses',
+                'workshops',
                 'media',
             ], true),
             'sales' => in_array($module, ['enquiries', 'leads'], true),
