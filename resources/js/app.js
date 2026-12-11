@@ -6,6 +6,7 @@ import {
     MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
     ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
     Video, X, Download, FileText, LogOut,
+    CalendarDays,
 } from 'lucide';
 
 document.documentElement.classList.add('js');
@@ -16,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Icons: <i data-lucide="arrow-right"></i>
     createIcons({
         icons: {
-            ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, Check,
+            ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, Check,CalendarDays,Inbox,ClipboardCheck,
             ChevronDown, Clock, Cloud, Code, Compass, ExternalLink, Factory, Globe,
             GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
             MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,

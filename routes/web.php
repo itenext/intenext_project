@@ -22,6 +22,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CertificateVerifyController;
+use App\Http\Controllers\TrainingApplyController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', AboutController::class)->name('about');
@@ -35,6 +36,9 @@ Route::get('/courses', [CourseController::class, 'index'])->name('courses.index'
 Route::get('/courses/certification', [CourseController::class, 'certificationIndex'])->name('courses.certification.index');
 Route::get('/courses/certification/{slug}', [CourseController::class, 'certificationShow'])->name('courses.certification.show');
 Route::get('/courses/training', [CourseController::class, 'trainingIndex'])->name('courses.training.index');
+Route::get('/courses/training/{slug}/apply', [TrainingApplyController::class, 'show'])->name('courses.training.apply');
+Route::post('/courses/training/{slug}/apply', [TrainingApplyController::class, 'store'])
+    ->middleware('throttle:6,10')->name('courses.training.apply.submit');
 Route::get('/courses/training/{slug}', [CourseController::class, 'trainingShow'])->name('courses.training.show');
 Route::get('/courses/workshops', [CourseController::class, 'workshops'])->name('courses.workshops');
 

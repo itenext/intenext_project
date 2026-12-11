@@ -40,6 +40,9 @@ use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\CertificateController;
+use App\Http\Controllers\Admin\TrainingApplicationController;
+use App\Http\Controllers\Admin\TrainingAttendanceController;
+use App\Http\Controllers\Admin\TrainingBatchController;
 
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -255,6 +258,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('certificates/{certificate}/revoke', [CertificateController::class, 'revoke'])->name('certificates.revoke');
             Route::put('certificates/{certificate}/restore', [CertificateController::class, 'restore'])->name('certificates.restore');
             Route::put('certificates/{certificate}/refresh', [CertificateController::class, 'refreshName'])->name('certificates.refresh');
+        });
+
+        Route::middleware(AdminModule::class . ':batches')->group(function () {
+            Route::resource('batches', TrainingBatchController::class)->except('show');
+        });
+
+        // The export route must come before the {application} routes.
+        Route::middleware(AdminModule::class . ':training_enquiries')->group(function () {
+            Route::get('training-enquiries/export', [TrainingApplicationController::class, 'export'])->name('training_enquiries.export');
+            Route::get('training-enquiries', [TrainingApplicationController::class, 'index'])->name('training_enquiries.index');
+            Route::get('training-enquiries/{application}', [TrainingApplicationController::class, 'show'])->name('training_enquiries.show');
+            Route::put('training-enquiries/{application}', [TrainingApplicationController::class, 'update'])->name('training_enquiries.update');
+            Route::delete('training-enquiries/{application}', [TrainingApplicationController::class, 'destroy'])->name('training_enquiries.destroy');
+        });
+
+        Route::middleware(AdminModule::class . ':attendance')->group(function () {
+            Route::get('attendance', [TrainingAttendanceController::class, 'index'])->name('attendance.index');
+            Route::post('attendance', [TrainingAttendanceController::class, 'store'])->name('attendance.store');
         });
 
         // Student accounts (Super Admin and Admin only).

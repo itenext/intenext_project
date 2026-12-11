@@ -92,9 +92,24 @@ $centerAddress = \App\Models\WebsiteSetting::get('training_center_address');
                         <dt class="font-semibold text-muted">Training center</dt>
                         <dd class="mt-1 whitespace-pre-line text-ink">{{ $centerAddress ?: 'The location is shared when you apply.' }}</dd>
                     </div>
+                    @php
+                    $openBatches = \App\Models\TrainingBatch::where('course_id', $course->id)
+                    ->openForApplication()->orderBy('start_date')->get();
+                    @endphp
                     <div>
-                        <dt class="font-semibold text-muted">Batch timings</dt>
-                        <dd class="mt-1 text-ink">Shared by our team when you apply.</dd>
+                        <dt class="font-semibold text-muted">Batches</dt>
+                        <dd class="mt-1 space-y-2 text-ink">
+                            @forelse($openBatches as $b)
+                            <p>
+                                <span class="font-semibold">{{ $b->name }}</span>
+                                @if($b->start_date)<br><span class="text-muted">Starts {{ $b->start_date->format('d M Y') }}</span>@endif
+                                @if($b->timing)<br><span class="text-muted">{{ $b->timing }}</span>@endif
+                                @if($b->effective_fee && (float) $b->fee > 0)<br><span class="text-muted">Fee: {{ \App\Support\Money::inr($b->fee) }}</span>@endif
+                            </p>
+                            @empty
+                            Shared by our team when you apply.
+                            @endforelse
+                        </dd>
                     </div>
                 </dl>
 
