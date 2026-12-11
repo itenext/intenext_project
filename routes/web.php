@@ -23,6 +23,7 @@ use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CertificateVerifyController;
 use App\Http\Controllers\TrainingApplyController;
+use App\Http\Controllers\WorkshopEnquiryController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', AboutController::class)->name('about');
@@ -41,6 +42,9 @@ Route::post('/courses/training/{slug}/apply', [TrainingApplyController::class, '
     ->middleware('throttle:6,10')->name('courses.training.apply.submit');
 Route::get('/courses/training/{slug}', [CourseController::class, 'trainingShow'])->name('courses.training.show');
 Route::get('/courses/workshops', [CourseController::class, 'workshops'])->name('courses.workshops');
+Route::get('/courses/workshops/enquiry', [WorkshopEnquiryController::class, 'show'])->name('courses.workshops.enquiry');
+Route::post('/courses/workshops/enquiry', [WorkshopEnquiryController::class, 'store'])
+    ->middleware('throttle:6,10')->name('courses.workshops.enquiry.submit');
 
 Route::get('/industries', [IndustryController::class, 'index'])->name('industries.index');
 Route::get('/industries/{slug}', [IndustryController::class, 'show'])->name('industries.show');

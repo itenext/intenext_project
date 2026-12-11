@@ -43,6 +43,8 @@ use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\TrainingApplicationController;
 use App\Http\Controllers\Admin\TrainingAttendanceController;
 use App\Http\Controllers\Admin\TrainingBatchController;
+use App\Http\Controllers\Admin\WorkshopEnquiryController;
+use App\Http\Controllers\Admin\WorkshopQuotationController;
 
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -276,6 +278,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware(AdminModule::class . ':attendance')->group(function () {
             Route::get('attendance', [TrainingAttendanceController::class, 'index'])->name('attendance.index');
             Route::post('attendance', [TrainingAttendanceController::class, 'store'])->name('attendance.store');
+        });
+
+        Route::middleware(AdminModule::class . ':workshop_enquiries')->group(function () {
+            Route::get('workshop-enquiries/export', [WorkshopEnquiryController::class, 'export'])->name('workshop_enquiries.export');
+            Route::get('workshop-enquiries', [WorkshopEnquiryController::class, 'index'])->name('workshop_enquiries.index');
+            Route::get('workshop-enquiries/{enquiry}', [WorkshopEnquiryController::class, 'show'])->name('workshop_enquiries.show');
+            Route::put('workshop-enquiries/{enquiry}', [WorkshopEnquiryController::class, 'update'])->name('workshop_enquiries.update');
+            Route::delete('workshop-enquiries/{enquiry}', [WorkshopEnquiryController::class, 'destroy'])->name('workshop_enquiries.destroy');
+        });
+
+        Route::middleware(AdminModule::class . ':quotations')->group(function () {
+            Route::get('quotations', [WorkshopQuotationController::class, 'index'])->name('quotations.index');
+            Route::get('workshop-enquiries/{enquiry}/quotations/create', [WorkshopQuotationController::class, 'create'])->name('quotations.create');
+            Route::post('workshop-enquiries/{enquiry}/quotations', [WorkshopQuotationController::class, 'store'])->name('quotations.store');
+            Route::get('quotations/{quotation}/edit', [WorkshopQuotationController::class, 'edit'])->name('quotations.edit');
+            Route::put('quotations/{quotation}', [WorkshopQuotationController::class, 'update'])->name('quotations.update');
+            Route::delete('quotations/{quotation}', [WorkshopQuotationController::class, 'destroy'])->name('quotations.destroy');
+            Route::get('quotations/{quotation}/pdf', [WorkshopQuotationController::class, 'pdf'])->name('quotations.pdf');
         });
 
         // Student accounts (Super Admin and Admin only).

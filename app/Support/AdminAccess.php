@@ -47,6 +47,8 @@ class AdminAccess
         'payments' => ['label' => 'Payments', 'icon' => 'indian-rupee', 'group' => 'Courses & Programs'],
         'certificates' => ['label' => 'Certificates', 'icon' => 'award', 'group' => 'Courses & Programs'],
         'batches' => ['label' => 'Training Batches', 'icon' => 'calendar-days', 'group' => 'Courses & Programs'],
+        'workshop_enquiries' => ['label' => 'Workshop Enquiries', 'icon' => 'school', 'group' => 'Courses & Programs'],
+        'quotations' => ['label' => 'Quotations', 'icon' => 'file-text', 'group' => 'Courses & Programs'],
         'training_enquiries' => ['label' => 'Training Enquiries', 'icon' => 'inbox', 'group' => 'Courses & Programs'],
         'attendance' => ['label' => 'Attendance', 'icon' => 'clipboard-check', 'group' => 'Courses & Programs'],
         'students' => ['label' => 'Students', 'icon' => 'users', 'group' => 'Courses & Programs'],
