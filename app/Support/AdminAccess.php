@@ -41,6 +41,10 @@ class AdminAccess
 
         'courses' => ['label' => 'Courses', 'icon' => 'graduation-cap', 'group' => 'Courses & Programs'],
         'pricing' => ['label' => 'Course Pricing', 'icon' => 'indian-rupee', 'group' => 'Courses & Programs'],
+        'materials' => ['label' => 'Learning Materials', 'icon' => 'book-open', 'group' => 'Courses & Programs'],
+        'quiz' => ['label' => 'Quiz & Assessment', 'icon' => 'clipboard-list', 'group' => 'Courses & Programs'],
+        'enrollments' => ['label' => 'Student Enrolments', 'icon' => 'user-check', 'group' => 'Courses & Programs'],
+        'students' => ['label' => 'Students', 'icon' => 'users', 'group' => 'Courses & Programs'],
         'workshops' => ['label' => 'College Workshops', 'icon' => 'building-2', 'group' => 'Courses & Programs'],
 
         'enquiries' => ['label' => 'Enquiries', 'icon' => 'inbox', 'group' => 'Leads'],
@@ -63,7 +67,7 @@ class AdminAccess
         return match ($role) {
             'super_admin' => true,
             'admin' => ! in_array($module, ['settings', 'users', 'logs'], true),
-            // Editors manage content but never prices (no "pricing" module here).
+            // Editors manage content but never prices or student data.
             'editor' => in_array($module, [
                 'homepage',
                 'about',
@@ -80,6 +84,8 @@ class AdminAccess
                 'blog_categories',
                 'events',
                 'courses',
+                'materials',
+                'quiz',
                 'workshops',
                 'media',
             ], true),

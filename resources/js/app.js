@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
             MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
             ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
-            Video, X,
+            Video, X,ClipboardList, Download, FileText, LogOut,
         },
     });
 

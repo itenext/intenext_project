@@ -12,7 +12,12 @@
 @section('content')
 <x-site.page-header title="Certification Programs"
     subtitle="Online programs for individual students. Learn at your own pace, pass the assessment and download your certificate."
-    :breadcrumbs="[['Home', '/'], ['Courses & Programs', '/courses'], ['Certification Programs', null]]" />
+    :breadcrumbs="[['Home', '/'], ['Courses & Programs', '/courses'], ['Certification Programs', null]]">
+    <x-slot:actions>
+        <a href="{{ route('student.login') }}" class="btn btn-light">Student Login</a>
+        <a href="{{ route('student.register') }}" class="btn border border-white/40 text-white hover:bg-white hover:text-brand">Create Account</a>
+    </x-slot:actions>
+</x-site.page-header>
 
 <section class="section">
     <div class="container-x">

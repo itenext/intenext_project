@@ -86,6 +86,9 @@ Route::get('/robots.txt', RobotsController::class)->name('robots');
 // Admin panel (login, dashboard and all management modules).
 require __DIR__ . '/admin.php';
 
+// Student accounts, learning and assessments.
+require __DIR__ . '/student.php';
+
 // Design system preview: local development only.
 if (app()->environment('local')) {
     Route::view('/design-system', 'design-system')->name('design-system');

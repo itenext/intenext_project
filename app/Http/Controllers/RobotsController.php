@@ -12,6 +12,7 @@ class RobotsController extends Controller
             ? [
                 'User-agent: *',
                 'Disallow: /admin',
+                'Disallow: /student',
                 '',
                 'Sitemap: ' . rtrim((string) config('app.url'), '/') . '/sitemap.xml',
             ]

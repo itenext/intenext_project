@@ -34,6 +34,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\WorkshopController;
+use App\Http\Controllers\Admin\EnrollmentController;
+use App\Http\Controllers\Admin\MaterialController;
+use App\Http\Controllers\Admin\QuizController;
+use App\Http\Controllers\Admin\StudentController;
+
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::redirect('/', '/admin/dashboard');
@@ -210,6 +215,38 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('workshops/packages', [WorkshopController::class, 'storePackage'])->name('workshops.packages.store');
             Route::put('workshops/packages/{package}', [WorkshopController::class, 'updatePackage'])->name('workshops.packages.update');
             Route::delete('workshops/packages/{package}', [WorkshopController::class, 'destroyPackage'])->name('workshops.packages.destroy');
+        });
+
+        // Learning materials of the certification programs.
+        Route::middleware(AdminModule::class . ':materials')->group(function () {
+            Route::get('materials', [MaterialController::class, 'index'])->name('materials.index');
+            Route::get('materials/{course}', [MaterialController::class, 'show'])->name('materials.show');
+            Route::post('materials/{course}', [MaterialController::class, 'store'])->name('materials.store');
+            Route::put('materials/{course}/{material}', [MaterialController::class, 'update'])->name('materials.update');
+            Route::delete('materials/{course}/{material}', [MaterialController::class, 'destroy'])->name('materials.destroy');
+        });
+
+        // Quiz settings and questions.
+        Route::middleware(AdminModule::class . ':quiz')->group(function () {
+            Route::get('quiz', [QuizController::class, 'index'])->name('quiz.index');
+            Route::get('quiz/{course}', [QuizController::class, 'show'])->name('quiz.show');
+            Route::put('quiz/{course}/settings', [QuizController::class, 'settings'])->name('quiz.settings');
+            Route::post('quiz/{course}/questions', [QuizController::class, 'storeQuestion'])->name('quiz.questions.store');
+            Route::put('quiz/{course}/questions/{question}', [QuizController::class, 'updateQuestion'])->name('quiz.questions.update');
+            Route::delete('quiz/{course}/questions/{question}', [QuizController::class, 'destroyQuestion'])->name('quiz.questions.destroy');
+        });
+
+        // Student enrolments (Super Admin and Admin only).
+        Route::middleware(AdminModule::class . ':enrollments')->group(function () {
+            Route::get('enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
+            Route::post('enrollments', [EnrollmentController::class, 'store'])->name('enrollments.store');
+            Route::put('enrollments/{enrollment}', [EnrollmentController::class, 'update'])->name('enrollments.update');
+        });
+
+        // Student accounts (Super Admin and Admin only).
+        Route::middleware(AdminModule::class . ':students')->group(function () {
+            Route::get('students', [StudentController::class, 'index'])->name('students.index');
+            Route::patch('students/{student}/toggle', [StudentController::class, 'toggle'])->name('students.toggle');
         });
 
         // Admin users (Super Admin only). Users are never deleted, only deactivated.

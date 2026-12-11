@@ -122,6 +122,10 @@
                                 {{ $course->is_active ? 'Unpublish' : 'Publish' }}
                             </button>
                         </form>
+                        @if($course->type === 'certification')
+                        <a href="{{ route('admin.materials.show', $course) }}" class="mr-3 text-sm font-semibold text-muted hover:text-brand">Materials</a>
+                        <a href="{{ route('admin.quiz.show', $course) }}" class="mr-3 text-sm font-semibold text-muted hover:text-brand">Quiz</a>
+                        @endif
                         <a href="{{ route('admin.courses.edit', $course) }}" class="text-sm font-semibold text-accent hover:underline">Edit</a>
                     </td>
                 </tr>
