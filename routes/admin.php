@@ -38,6 +38,7 @@ use App\Http\Controllers\Admin\EnrollmentController;
 use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\PaymentController;
 
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -241,6 +242,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
             Route::post('enrollments', [EnrollmentController::class, 'store'])->name('enrollments.store');
             Route::put('enrollments/{enrollment}', [EnrollmentController::class, 'update'])->name('enrollments.update');
+        });
+        // Online payments (Super Admin and Admin only). Read-only: refunds are done in the Razorpay dashboard.
+        Route::middleware(AdminModule::class . ':payments')->group(function () {
+            Route::get('payments/export', [PaymentController::class, 'export'])->name('payments.export');
+            Route::get('payments', [PaymentController::class, 'index'])->name('payments.index');
         });
 
         // Student accounts (Super Admin and Admin only).

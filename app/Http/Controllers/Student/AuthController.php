@@ -53,6 +53,12 @@ class AuthController extends Controller
             'is_active' => true,
             'last_login_at' => now(),
         ]);
+        // A mail problem must never stop the registration.
+        try {
+            $student->sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         Auth::guard('student')->login($student);
         $request->session()->regenerate();
