@@ -39,6 +39,7 @@ use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\CertificateController;
 
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -247,6 +248,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware(AdminModule::class . ':payments')->group(function () {
             Route::get('payments/export', [PaymentController::class, 'export'])->name('payments.export');
             Route::get('payments', [PaymentController::class, 'index'])->name('payments.index');
+        });
+        Route::middleware(AdminModule::class . ':certificates')->group(function () {
+            Route::get('certificates', [CertificateController::class, 'index'])->name('certificates.index');
+            Route::get('certificates/{certificate}/pdf', [CertificateController::class, 'download'])->name('certificates.download');
+            Route::put('certificates/{certificate}/revoke', [CertificateController::class, 'revoke'])->name('certificates.revoke');
+            Route::put('certificates/{certificate}/restore', [CertificateController::class, 'restore'])->name('certificates.restore');
+            Route::put('certificates/{certificate}/refresh', [CertificateController::class, 'refreshName'])->name('certificates.refresh');
         });
 
         // Student accounts (Super Admin and Admin only).

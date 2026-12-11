@@ -7,6 +7,7 @@
     :breadcrumbs="[['Home', '/'], ['My Courses', null]]">
     <x-slot:actions>
         <a href="{{ route('courses.certification.index') }}" class="btn btn-light">Browse Programs</a>
+        <a href="{{ route('student.certificates.index') }}" class="btn border border-white/40 text-white hover:bg-white hover:text-brand">My Certificates</a>
         <a href="{{ route('student.payments') }}" class="btn border border-white/40 text-white hover:bg-white hover:text-brand">My Payments</a>
         <form method="POST" action="{{ route('student.logout') }}">
             @csrf
@@ -70,7 +71,20 @@
                     <p class="mt-2 text-xs text-muted">Access until {{ $enrollment->access_expires_at->format('d M Y') }}</p>
                     @endif
                     @if($enrollment->passed_at)
-                    <p class="mt-3 text-sm text-muted">Congratulations on passing. Certificate download will be available here soon.</p>
+                    @php
+                    $certificate = \App\Models\Certificate::where('student_id', $student->id)
+                    ->where('course_id', $course->id)->first();
+                    @endphp
+                    @if($certificate && $certificate->isValid())
+                    <p class="mt-3 text-sm text-muted">Congratulations on passing! Your certificate is ready.</p>
+                    <a href="{{ route('student.certificates.download', $certificate) }}" class="btn btn-outline mt-3 w-full">
+                        <i data-lucide="download" class="h-4 w-4"></i> Download Certificate
+                    </a>
+                    @elseif($certificate)
+                    <p class="mt-3 text-sm font-medium text-amber-700">This certificate has been revoked. Please contact us.</p>
+                    @else
+                    <p class="mt-3 text-sm text-muted">Congratulations on passing. Your certificate is being prepared.</p>
+                    @endif
                     @endif
 
                     <div class="mt-auto pt-5">

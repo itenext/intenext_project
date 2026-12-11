@@ -21,6 +21,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CertificateVerifyController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', AboutController::class)->name('about');
@@ -93,6 +94,9 @@ require __DIR__ . '/student.php';
 if (app()->environment('local')) {
     Route::view('/design-system', 'design-system')->name('design-system');
 }
+Route::get('/verify', [CertificateVerifyController::class, 'index'])->name('certificates.verify.form');
+Route::post('/verify', [CertificateVerifyController::class, 'lookup'])->middleware('throttle:20,1')->name('certificates.verify.lookup');
+Route::get('/verify/{number}', [CertificateVerifyController::class, 'show'])->middleware('throttle:60,1')->name('certificates.verify');
 
 // SEO landing pages such as /software-company-in-patna. MUST stay last:
 // it matches any single-segment URL, and unknown ones end in a normal 404.

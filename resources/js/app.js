@@ -5,7 +5,7 @@ import {
     GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
     MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
     ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
-    Video, X,
+    Video, X, Download, FileText, LogOut,
 } from 'lucide';
 
 document.documentElement.classList.add('js');
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
             MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
             ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
-            Video, X,ClipboardList, Download, FileText, LogOut,
+            Video, X,ClipboardList, Download, FileText, LogOut,Award,
         },
     });
 

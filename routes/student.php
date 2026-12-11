@@ -3,6 +3,7 @@
 use App\Http\Controllers\RazorpayWebhookController;
 use App\Http\Controllers\Student\AuthController;
 use App\Http\Controllers\Student\CheckoutController;
+use App\Http\Controllers\Student\CertificateController;
 use App\Http\Controllers\Student\DashboardController;
 use App\Http\Controllers\Student\LearnController;
 use App\Http\Controllers\Student\PasswordController;
@@ -64,6 +65,8 @@ Route::prefix('student')->name('student.')->group(function () {
         Route::post('payments/{payment}/verify', [PaymentController::class, 'verify'])
             ->middleware('throttle:20,10')->name('payment.verify');
         Route::get('payments/{payment}/receipt', [PaymentController::class, 'receipt'])->name('payment.receipt');
+        Route::get('certificates', [CertificateController::class, 'index'])->name('certificates.index');
+        Route::get('certificates/{certificate}/download', [CertificateController::class, 'download'])->name('certificates.download');
 
         Route::get('learn/{enrollment}', [LearnController::class, 'show'])->name('learn');
         Route::get('learn/{enrollment}/materials/{material}', [LearnController::class, 'show'])->name('learn.material');

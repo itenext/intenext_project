@@ -45,6 +45,7 @@ class AdminAccess
         'quiz' => ['label' => 'Quiz & Assessment', 'icon' => 'clipboard-list', 'group' => 'Courses & Programs'],
         'enrollments' => ['label' => 'Student Enrolments', 'icon' => 'user-check', 'group' => 'Courses & Programs'],
         'payments' => ['label' => 'Payments', 'icon' => 'indian-rupee', 'group' => 'Courses & Programs'],
+        'certificates' => ['label' => 'Certificates', 'icon' => 'award', 'group' => 'Courses & Programs'],
         'students' => ['label' => 'Students', 'icon' => 'users', 'group' => 'Courses & Programs'],
         'workshops' => ['label' => 'College Workshops', 'icon' => 'building-2', 'group' => 'Courses & Programs'],
 
