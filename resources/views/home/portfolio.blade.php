@@ -4,7 +4,7 @@
         <x-ui.section-heading eyebrow="Featured Portfolio" title="Work we are proud of"
             text="A selection of projects delivered for organisations across Bihar." />
 
-        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="hs-scroll mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach($projects as $project)
             <a href="/portfolio/{{ $project->slug }}" class="card reveal group overflow-hidden !p-0">
                 @if($project->thumbnail)

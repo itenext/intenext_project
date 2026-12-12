@@ -1,4 +1,30 @@
 @if($serviceCategories->isNotEmpty())
+<style>
+    /* Mobile: cards become a horizontal swipe row. Tablet/desktop keep the grid. */
+    @media (max-width: 767px) {
+        .hs-scroll {
+            display: flex;
+            gap: 1rem;
+            margin-inline: -1rem;
+            padding: 0.25rem 1rem 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 1rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .hs-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hs-scroll>* {
+            flex: 0 0 85%;
+            max-width: 22rem;
+            scroll-snap-align: start;
+        }
+    }
+</style>
 <section class="section bg-surface">
     <div class="container-x">
 
@@ -11,7 +37,7 @@
             <a href="/services" class="btn btn-outline">All Services <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
 
-        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="hs-scroll mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($serviceCategories as $category)
             @php
             $shown = $category->services->take(5);

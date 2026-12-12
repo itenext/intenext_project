@@ -31,6 +31,7 @@ $schema = array_filter([
 </script>
 @endpush
 
+@include('home._hscroll')
 @section('content')
 @include('home.hero')
 @include('home.brands')
@@ -40,8 +41,8 @@ $schema = array_filter([
 @include('home.portfolio')
 @include('home.courses')
 @include('home.careers')
-@include('home.stats')
-@include('home.about')
+<!-- @include('home.stats') -->
+<!-- @include('home.about') -->
 @include('home.why-choose')
 @include('home.clients')
 @include('home.testimonials')

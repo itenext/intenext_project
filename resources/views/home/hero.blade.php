@@ -1,9 +1,9 @@
 <section class="bg-hero bg-grid relative overflow-hidden text-white">
     {{-- soft background glows --}}
     <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/30 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div><br>
 
-    <div class="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-28">
+    <div class="container-x relative grid items-center gap-12 pb-10 pt-16 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-12 lg:pt-28">
         <div class="lg:col-span-7">
             <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur">
                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
@@ -57,4 +57,5 @@
         </div>
         @endif
     </div>
+    @include('home.facts')
 </section>
