@@ -96,6 +96,72 @@ $statusStyles = [
 </div>
 @endif
 
+@if(count($courseCards))
+<div class="mt-8">
+    <h2 class="text-lg font-bold">Courses &amp; Programs</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        @foreach($courseCards as $card)
+        <div class="flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <i data-lucide="{{ $card['icon'] }}" class="h-5 w-5"></i>
+            </span>
+            <div>
+                <p class="font-display text-2xl font-extrabold text-brand-deep">{{ number_format($card['value']) }}</p>
+                <p class="text-xs font-medium text-muted">{{ $card['label'] }}</p>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</div>
+@endif
+
+@if($recentTraining->isNotEmpty() || $recentWorkshops->isNotEmpty())
+<div class="mt-8 grid gap-6 lg:grid-cols-2">
+    @if($recentTraining->isNotEmpty())
+    <div class="rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-200/70 p-5">
+            <h2 class="text-lg font-bold">Recent training applications</h2>
+            @if($u = \App\Support\AdminAccess::url('training_enquiries'))
+            <a href="{{ $u }}" class="text-sm font-semibold text-accent hover:underline">View all</a>
+            @endif
+        </div>
+        <ul class="divide-y divide-slate-100">
+            @foreach($recentTraining as $a)
+            <li class="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                <div>
+                    <p class="font-semibold text-brand-deep">{{ $a->name }}</p>
+                    <p class="text-xs text-muted">{{ $a->course?->title }} &middot; {{ $a->created_at->format('d M Y') }}</p>
+                </div>
+                <a href="{{ route('admin.training_enquiries.show', $a) }}" class="font-semibold text-accent">Open</a>
+            </li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
+
+    @if($recentWorkshops->isNotEmpty())
+    <div class="rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-200/70 p-5">
+            <h2 class="text-lg font-bold">Recent workshop enquiries</h2>
+            @if($u = \App\Support\AdminAccess::url('workshop_enquiries'))
+            <a href="{{ $u }}" class="text-sm font-semibold text-accent hover:underline">View all</a>
+            @endif
+        </div>
+        <ul class="divide-y divide-slate-100">
+            @foreach($recentWorkshops as $w)
+            <li class="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                <div>
+                    <p class="font-semibold text-brand-deep">{{ $w->college_name }}</p>
+                    <p class="text-xs text-muted">{{ $w->topic_name }} &middot; {{ $w->created_at->format('d M Y') }}</p>
+                </div>
+                <a href="{{ route('admin.workshop_enquiries.show', $w) }}" class="font-semibold text-accent">Open</a>
+            </li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
+</div>
+@endif
 <div class="mt-8">
     <h2 class="text-lg font-bold">Quick actions</h2>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

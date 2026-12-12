@@ -5,9 +5,16 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Brand;
+use App\Models\Certificate;
 use App\Models\Enquiry;
+use App\Models\Enrollment;
 use App\Models\Project;
 use App\Models\Service;
+use App\Models\Student;
+use App\Models\TrainingApplication;
+use App\Models\TrainingBatch;
+use App\Models\WorkshopEnquiry;
+use App\Models\WorkshopQuotation;
 use App\Support\AdminAccess;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -39,6 +46,36 @@ class DashboardController extends Controller
             $cards[] = ['label' => 'Published Blogs', 'value' => Blog::published()->reorder()->count(), 'icon' => 'newspaper'];
         }
 
+        // Courses & Programs numbers (admin and super admin only, see AdminAccess).
+        $courseCards = [];
+
+        if ($can('students')) {
+            $courseCards[] = ['label' => 'Registered Students', 'value' => Student::count(), 'icon' => 'users'];
+        }
+        if ($can('enrollments')) {
+            $courseCards[] = ['label' => 'Student Enrolments', 'value' => Enrollment::count(), 'icon' => 'user-check'];
+        }
+        if ($can('certificates')) {
+            $courseCards[] = ['label' => 'Certificates Issued', 'value' => Certificate::where('status', 'valid')->count(), 'icon' => 'award'];
+        }
+        if ($can('batches')) {
+            $courseCards[] = ['label' => 'Active Training Batches', 'value' => TrainingBatch::where('is_active', true)->whereIn('status', ['open', 'running'])->count(), 'icon' => 'calendar-days'];
+        }
+        if ($can('training_enquiries')) {
+            $courseCards[] = ['label' => 'New Training Applications', 'value' => TrainingApplication::where('status', 'new')->count(), 'icon' => 'inbox'];
+        }
+        if ($can('workshop_enquiries')) {
+            $courseCards[] = ['label' => 'New Workshop Enquiries', 'value' => WorkshopEnquiry::where('status', 'new')->count(), 'icon' => 'school'];
+        }
+        if ($can('quotations')) {
+            $courseCards[] = ['label' => 'Quotations Awaiting Reply', 'value' => WorkshopQuotation::where('status', 'sent')->count(), 'icon' => 'file-text'];
+        }
+
+        $recentTraining = $can('training_enquiries')
+            ? TrainingApplication::with('course')->latest('id')->limit(5)->get() : collect();
+        $recentWorkshops = $can('workshop_enquiries')
+            ? WorkshopEnquiry::latest('id')->limit(5)->get() : collect();
+
         $chart = null;
         $recent = collect();
 
@@ -66,6 +103,9 @@ class DashboardController extends Controller
 
         $actions = collect([
             ['enquiries', 'View Enquiries', 'inbox'],
+            ['training_enquiries', 'Training Applications', 'inbox'],
+            ['workshop_enquiries', 'Workshop Enquiries', 'school'],
+            ['certificates', 'Certificates', 'award'],
             ['services', 'Manage Services', 'briefcase'],
             ['portfolio', 'Manage Portfolio', 'folder-kanban'],
             ['blogs', 'Write a Blog Post', 'newspaper'],
@@ -76,6 +116,14 @@ class DashboardController extends Controller
             ->map(fn($a) => ['label' => $a[1], 'icon' => $a[2], 'url' => AdminAccess::url($a[0])])
             ->values();
 
-        return view('admin.dashboard', compact('cards', 'chart', 'recent', 'actions'));
+        return view('admin.dashboard', compact(
+            'cards',
+            'courseCards',
+            'chart',
+            'recent',
+            'recentTraining',
+            'recentWorkshops',
+            'actions'
+        ));
     }
 }

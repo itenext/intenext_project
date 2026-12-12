@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('title', 'Verify Certificate | Intenext Solutions')
+@push('head')
+<meta name="robots" content="noindex,follow">
+@endpush
 
 @section('content')
 <x-site.page-header title="Verify a Certificate" subtitle="Check that an Intenext certificate is genuine"

@@ -1,12 +1,11 @@
 import {
     createIcons,
-    ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, Check,
-    ChevronDown, Clock, Cloud, Code, Compass, ExternalLink, Factory, Globe,
-    GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
-    MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
-    ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
-    Video, X, Download,School, FileText, LogOut,
-    CalendarDays,
+    ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, CalendarDays, Check,
+    ChevronDown, Clock, ClipboardCheck, ClipboardList, Cloud, Code, Compass, Download,
+    ExternalLink, Factory, FileText, Globe, GraduationCap, HandHeart, HeartPulse, Hotel,
+    Inbox, Landmark, Layers, LifeBuoy, LogOut, Mail, MapPin, Megaphone, Menu, MessageCircle,
+    Palette, Phone, Quote, Radio, Rocket, School, ShieldCheck, ShoppingCart, Sparkles,
+    Sprout, Star, Store, TrendingUp, Users, Video, X,
 } from 'lucide';
 
 document.documentElement.classList.add('js');
@@ -17,12 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Icons: <i data-lucide="arrow-right"></i>
     createIcons({
         icons: {
-            ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, Check,CalendarDays,Inbox,ClipboardCheck,
-            ChevronDown, Clock, Cloud, Code, Compass, ExternalLink, Factory, Globe,
-            GraduationCap, HandHeart, HeartPulse, Hotel, Landmark, Layers, LifeBuoy, Mail,
-            MapPin, Megaphone, Menu, MessageCircle, Palette, Phone, Quote, Radio, Rocket,
-            ShieldCheck, ShoppingCart, Sparkles, Sprout, Star, Store, TrendingUp, Users,
-            Video, X,ClipboardList, Download, FileText, LogOut,Award, School,
+            ArrowRight, ArrowUp, Award, BadgeCheck, BookOpen, Building2, Calendar, CalendarDays, Check,
+            ChevronDown, Clock, ClipboardCheck, ClipboardList, Cloud, Code, Compass, Download,
+            ExternalLink, Factory, FileText, Globe, GraduationCap, HandHeart, HeartPulse, Hotel,
+            Inbox, Landmark, Layers, LifeBuoy, LogOut, Mail, MapPin, Megaphone, Menu, MessageCircle,
+            Palette, Phone, Quote, Radio, Rocket, School, ShieldCheck, ShoppingCart, Sparkles,
+            Sprout, Star, Store, TrendingUp, Users, Video, X,
         },
     });
 
