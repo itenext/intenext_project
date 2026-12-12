@@ -13,6 +13,7 @@ use App\Http\Controllers\IndustryController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\RobotsController;
@@ -83,6 +84,12 @@ Route::post('/get-a-quote', [EnquiryController::class, 'store'])
 
 Route::post('/newsletter', [NewsletterController::class, 'store'])
     ->middleware('throttle:5,10')->name('newsletter.store');
+
+// Chatbot: answers from the admin-managed FAQs, plus "call me back" leads.
+Route::post('/chatbot/ask', [ChatbotController::class, 'ask'])
+    ->middleware('throttle:40,1')->name('chatbot.ask');
+Route::post('/chatbot/lead', [ChatbotController::class, 'lead'])
+    ->middleware('throttle:5,10')->name('chatbot.lead');
 
 Route::get('/privacy-policy', [PageController::class, 'show'])
     ->defaults('slug', 'privacy-policy')->name('privacy');

@@ -56,6 +56,7 @@ class AdminAccess
 
         'enquiries' => ['label' => 'Enquiries', 'icon' => 'inbox', 'group' => 'Leads'],
         'leads' => ['label' => 'Lead Pipeline', 'icon' => 'trending-up', 'group' => 'Leads'],
+        'chatbot_faqs' => ['label' => 'Chatbot FAQs', 'icon' => 'quote', 'group' => 'Leads'],
 
         'seo' => ['label' => 'SEO', 'icon' => 'search', 'group' => 'Marketing & System'],
         'media' => ['label' => 'Media Library', 'icon' => 'image', 'group' => 'Marketing & System'],
@@ -94,6 +95,7 @@ class AdminAccess
                 'materials',
                 'quiz',
                 'workshops',
+                'chatbot_faqs',
                 'media',
             ], true),
             'sales' => in_array($module, ['enquiries', 'leads'], true),

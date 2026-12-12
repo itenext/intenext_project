@@ -45,6 +45,7 @@ use App\Http\Controllers\Admin\TrainingAttendanceController;
 use App\Http\Controllers\Admin\TrainingBatchController;
 use App\Http\Controllers\Admin\WorkshopEnquiryController;
 use App\Http\Controllers\Admin\WorkshopQuotationController;
+use App\Http\Controllers\Admin\ChatbotFaqController;
 
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -296,6 +297,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('quotations/{quotation}', [WorkshopQuotationController::class, 'update'])->name('quotations.update');
             Route::delete('quotations/{quotation}', [WorkshopQuotationController::class, 'destroy'])->name('quotations.destroy');
             Route::get('quotations/{quotation}/pdf', [WorkshopQuotationController::class, 'pdf'])->name('quotations.pdf');
+        });
+
+        // Chatbot FAQs and the questions the bot could not answer.
+        Route::middleware(AdminModule::class . ':chatbot_faqs')->group(function () {
+            Route::delete('chatbot-faqs/unanswered/{item}', [ChatbotFaqController::class, 'dismissUnanswered'])
+                ->name('chatbot_faqs.unanswered.destroy');
+            Route::resource('chatbot-faqs', ChatbotFaqController::class)
+                ->parameters(['chatbot-faqs' => 'faq'])
+                ->except('show')
+                ->names('chatbot_faqs');
         });
 
         // Student accounts (Super Admin and Admin only).
