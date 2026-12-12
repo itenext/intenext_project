@@ -1,35 +1,57 @@
-@if($brands->isNotEmpty())
-<section class="section">
-    <div class="container-x">
-        <x-ui.section-heading eyebrow="Trusted Brands & Digital Initiatives" title="Platforms and initiatives we are part of"
-            text="Brands and initiatives we own, build, support or partner with." />
+@php
+$brandList = \App\Models\Brand::active()->get();
+$count = $brandList->count();
+@endphp
 
-        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            @foreach($brands as $brand)
-            <a href="/brands/{{ $brand->slug }}" class="card reveal group flex flex-col">
-                @if($brand->logo)
-                <img src="{{ asset('storage/' . $brand->logo) }}" alt="{{ $brand->name }} logo"
-                    width="56" height="56" loading="lazy" class="h-14 w-14 rounded-xl object-contain">
-                @else
-                <span class="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-brand font-display text-xl font-bold text-white">
-                    {{ mb_substr($brand->name, 0, 1) }}
-                </span>
-                @endif
+@if($count > 0)
+@php
+// Few brands: repeat them so each strip is long enough to scroll smoothly.
+$row = collect();
+for ($i = 0; $i < max(1, (int) ceil(10 / $count)); $i++) {
+    $row=$row->concat($brandList);
+    }
+    $rows = $count >= 4 ? [[$row, false], [$row->reverse()->values(), true]] : [[$row, false]];
+    $duration = max(30, $row->count() * 4);
+    @endphp
+    <section class="section" aria-labelledby="brands-heading">
+        <div class="container-x">
+            <x-ui.section-heading eyebrow="Trusted Brands & Digital Initiatives" title="Brands That Trust Our Digital Expertise"
+                text="Platforms, initiatives and organisations we build, support and partner with." />
+        </div>
 
-                <span class="mt-4 inline-flex w-fit rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
-                    {{ $brand->relationship_label }}
-                </span>
-                <h3 class="mt-3 text-lg font-bold">{{ $brand->name }}</h3>
-                @if($brand->short_description)
-                <p class="mt-2 text-sm leading-relaxed text-muted">{{ $brand->short_description }}</p>
-                @endif
-            </a>
+        <div id="brand-marquee" class="marquee mt-12 space-y-4" role="region" aria-label="Brands and initiatives">
+            @foreach($rows as [$items, $reverse])
+            <div class="marquee-row">
+                <div class="marquee-track {{ $reverse ? 'reverse' : '' }}" style="--marquee-duration: {{ $duration }}s">
+                    <div class="marquee-group">
+                        @foreach($items as $brand)
+                        @include('home._brand-tile', ['brand' => $brand, 'hidden' => false])
+                        @endforeach
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        @foreach($items as $brand)
+                        @include('home._brand-tile', ['brand' => $brand, 'hidden' => true])
+                        @endforeach
+                    </div>
+                </div>
+            </div>
             @endforeach
         </div>
 
-        <div class="mt-10 text-center">
-            <a href="/brands" class="btn btn-outline">View All Brands & Initiatives</a>
+        <div class="container-x mt-10 text-center">
+            <a href="/brands" class="btn btn-outline">View All Brands &amp; Initiatives</a>
         </div>
-    </div>
-</section>
-@endif
+
+        {{-- One shared info card that follows the hovered logo (filled by app.js) --}}
+        <div id="brand-pop" role="tooltip"
+            class="fixed left-0 top-0 z-[60] hidden w-72 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xl shadow-brand/20">
+            <p data-pop-name class="font-display text-base font-bold text-brand-deep"></p>
+            <p data-pop-meta class="mt-1 text-xs font-semibold uppercase tracking-wide text-accent"></p>
+            <p data-pop-desc class="mt-2 text-sm leading-relaxed text-muted"></p>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
+                <a data-pop-more href="#" class="text-brand hover:text-accent">View details &rarr;</a>
+                <a data-pop-site href="#" target="_blank" rel="noopener noreferrer" class="hidden text-accent hover:underline">Visit website &#8599;</a>
+            </div>
+        </div>
+    </section>
+    @endif

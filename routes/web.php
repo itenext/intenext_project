@@ -106,6 +106,8 @@ Route::get('/verify', [CertificateVerifyController::class, 'index'])->name('cert
 Route::post('/verify', [CertificateVerifyController::class, 'lookup'])->middleware('throttle:20,1')->name('certificates.verify.lookup');
 Route::get('/verify/{number}', [CertificateVerifyController::class, 'show'])->middleware('throttle:60,1')->name('certificates.verify');
 
+Route::view('/employee/login', 'employee.coming-soon')->name('employee.login');
+
 // SEO landing pages such as /software-company-in-patna. MUST stay last:
 // it matches any single-segment URL, and unknown ones end in a normal 404.
 Route::get('/{slug}', LandingPageController::class)
