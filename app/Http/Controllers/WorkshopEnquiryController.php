@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\WorkshopEnquiry;
 use App\Models\WorkshopPackage;
 use App\Models\WorkshopTopic;
+use App\Support\TeamMail;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class WorkshopEnquiryController extends Controller
@@ -72,26 +72,19 @@ class WorkshopEnquiryController extends Controller
         return redirect()->route('courses.workshops.enquiry')->with('success', $thanks);
     }
 
+    /** Alert to the team inbox (INTENEXT_NOTIFY_EMAIL). Replying to it writes to the contact person. */
     private function notifyAdmin(WorkshopEnquiry $e): void
     {
-        $to = config('intenext.email');
-        if (! $to) {
-            return;
-        }
+        $body = "New college workshop enquiry\n\n"
+            . "College: {$e->college_name} ({$e->institution_type})\n"
+            . "Contact: {$e->contact_person}" . ($e->designation ? ", {$e->designation}" : '') . "\n"
+            . "Email: {$e->email}\nMobile: {$e->phone}\n"
+            . "Topic: {$e->topic_name}\n"
+            . 'Package: ' . ($e->duration ?: '-') . "\n"
+            . 'Students: ' . ($e->students_count ?: '-') . "\n"
+            . 'Received: ' . now()->format('d M Y, h:i A') . "\n\n"
+            . 'Open in admin: ' . url('/admin/workshop-enquiries/' . $e->id);
 
-        try {
-            $body = "New college workshop enquiry\n\n"
-                . "College: {$e->college_name} ({$e->institution_type})\n"
-                . "Contact: {$e->contact_person}" . ($e->designation ? ", {$e->designation}" : '') . "\n"
-                . "Email: {$e->email}\nMobile: {$e->phone}\n"
-                . "Topic: {$e->topic_name}\n"
-                . 'Package: ' . ($e->duration ?: '-') . "\n"
-                . 'Students: ' . ($e->students_count ?: '-') . "\n\n"
-                . 'Open in admin: ' . url('/admin/workshop-enquiries/' . $e->id);
-
-            Mail::raw($body, fn($m) => $m->to($to)->subject('New workshop enquiry: ' . $e->college_name));
-        } catch (\Throwable $ex) {
-            report($ex);
-        }
+        TeamMail::send('New workshop enquiry: ' . $e->college_name, $body, $e->email, $e->contact_person);
     }
 }

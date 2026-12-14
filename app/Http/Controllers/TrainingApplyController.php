@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\TrainingApplication;
 use App\Models\TrainingBatch;
+use App\Support\TeamMail;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class TrainingApplyController extends Controller
@@ -65,25 +65,18 @@ class TrainingApplyController extends Controller
         return redirect()->route('courses.training.apply', $slug)->with('success', $thanks);
     }
 
+    /** Alert to the team inbox (INTENEXT_NOTIFY_EMAIL). Replying to it writes to the applicant. */
     private function notifyAdmin(TrainingApplication $a, Course $course): void
     {
-        $to = config('intenext.email');
-        if (! $to) {
-            return;
-        }
+        $body = "New training application\n\n"
+            . "Course: {$course->title}\n"
+            . "Name: {$a->name}\nEmail: {$a->email}\nMobile: {$a->phone}\n"
+            . 'City: ' . ($a->city ?: '-') . "\n"
+            . 'Qualification: ' . ($a->qualification ?: '-') . "\n"
+            . 'Message: ' . ($a->message ?: '-') . "\n"
+            . 'Received: ' . now()->format('d M Y, h:i A') . "\n\n"
+            . 'Open in admin: ' . url('/admin/training-enquiries/' . $a->id);
 
-        try {
-            $body = "New training application\n\n"
-                . "Course: {$course->title}\n"
-                . "Name: {$a->name}\nEmail: {$a->email}\nMobile: {$a->phone}\n"
-                . 'City: ' . ($a->city ?: '-') . "\n"
-                . 'Qualification: ' . ($a->qualification ?: '-') . "\n"
-                . 'Message: ' . ($a->message ?: '-') . "\n\n"
-                . 'Open in admin: ' . url('/admin/training-enquiries/' . $a->id);
-
-            Mail::raw($body, fn($m) => $m->to($to)->subject('New training application: ' . $course->title));
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        TeamMail::send('New training application: ' . $course->title, $body, $a->email, $a->name);
     }
 }

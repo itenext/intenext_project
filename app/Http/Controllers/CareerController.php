@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Career;
 use App\Models\JobApplication;
+use App\Support\TeamMail;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,7 +50,7 @@ class CareerController extends Controller
         // Stored on the PRIVATE disk (storage/app/private/resumes) with a random file name.
         $path = $request->file('resume')->store('resumes', 'local');
 
-        JobApplication::create([
+        $application = JobApplication::create([
             'career_id' => $career->id,
             'name' => $data['name'],
             'email' => $data['email'],
@@ -59,7 +60,24 @@ class CareerController extends Controller
             'status' => 'new',
         ]);
 
+        $this->notifyAdmin($application, $career);
+
         return redirect()->route('careers.show', $career->slug)
             ->with('success', 'Thank you. Your application has been received.');
+    }
+
+    /**
+     * Alert to the team inbox (INTENEXT_NOTIFY_EMAIL). The resume is NOT attached:
+     * it stays private and is opened only inside the admin panel.
+     */
+    private function notifyAdmin(JobApplication $a, Career $career): void
+    {
+        $body = "New job application\n\n"
+            . "Position: {$career->title}\n"
+            . "Name: {$a->name}\nEmail: {$a->email}\nPhone: {$a->phone}\n"
+            . 'Received: ' . now()->format('d M Y, h:i A') . "\n\n"
+            . 'Open in admin (resume is inside): ' . url('/admin/applications/' . $a->id);
+
+        TeamMail::send('New job application: ' . $career->title, $body, $a->email, $a->name);
     }
 }
