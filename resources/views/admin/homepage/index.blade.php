@@ -35,6 +35,50 @@
     </section>
 
     <section class="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-bold">Welcome popup</h2>
+        <p class="mt-1 text-sm text-muted">
+            A short popup with the course categories and popular certification programs. It appears a few seconds after a visitor opens the website,
+            and is not shown on course, student, payment, certificate, contact and legal pages.
+        </p>
+
+        <div class="mt-5 space-y-5">
+            <input type="hidden" name="popup_enabled" value="0">
+            <label class="flex items-center gap-3 text-sm font-semibold text-brand-deep">
+                <input type="checkbox" name="popup_enabled" value="1"
+                    @checked((bool) old('popup_enabled', $popup['enabled']))
+                    class="h-4 w-4 rounded border-slate-300 text-brand focus:ring-accent">
+                Show the welcome popup on the website
+            </label>
+
+            <div class="grid gap-4 sm:grid-cols-3">
+                <div>
+                    <label for="popup_delay" class="field-label">Show after (seconds)</label>
+                    <input id="popup_delay" name="popup_delay" type="number" min="0" max="30"
+                        value="{{ old('popup_delay', $popup['delay']) }}" class="field-input">
+                    <p class="mt-1.5 text-xs text-muted">0 to 30. Recommended: 3.</p>
+                </div>
+                <div>
+                    <label for="popup_autoclose" class="field-label">Close by itself after (seconds)</label>
+                    <input id="popup_autoclose" name="popup_autoclose" type="number" min="0" max="60"
+                        value="{{ old('popup_autoclose', $popup['autoclose']) }}" class="field-input">
+                    <p class="mt-1.5 text-xs text-muted">0 means it stays until the visitor closes it. Recommended: 12.</p>
+                </div>
+                <div>
+                    <label for="popup_cooldown" class="field-label">Show again after (hours)</label>
+                    <input id="popup_cooldown" name="popup_cooldown" type="number" min="1" max="720"
+                        value="{{ old('popup_cooldown', $popup['cooldown']) }}" class="field-input">
+                    <p class="mt-1.5 text-xs text-muted">A visitor who saw it will not see it again for this long. Recommended: 24.</p>
+                </div>
+            </div>
+
+            <p class="text-xs text-muted">
+                To test it yourself, open the homepage with <strong>?popup=preview</strong> at the end of the address, for example
+                <span class="font-mono">{{ url('/') }}?popup=preview</span>.
+            </p>
+        </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
         <h2 class="text-lg font-bold">Statistics</h2>
         <p class="mt-1 text-sm text-muted">
             Enter only <strong>verified</strong> numbers. A statistic is shown on the website only when it is turned on and has a number.

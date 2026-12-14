@@ -83,7 +83,7 @@ $showGsc = (bool) preg_match('/^[A-Za-z0-9_-]{20,100}$/', $gsc);
 
     <x-site.footer />
     <x-site.chatbot />
-    <!-- <x-site.whatsapp-button /> -->
+    <x-site.welcome-popup />
 
     @stack('scripts')
 </body>

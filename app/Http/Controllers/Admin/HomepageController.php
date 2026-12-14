@@ -8,6 +8,7 @@ use App\Models\WebsiteSetting;
 use App\Support\Activity;
 use App\Support\Icons;
 use App\Support\SiteDefaults;
+use App\Support\PopupSettings;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,6 +36,7 @@ class HomepageController extends Controller
             'why' => $why,
             'stats' => Statistic::orderBy('sort_order')->orderBy('id')->get(),
             'icons' => Icons::CHOICES,
+            'popup' => PopupSettings::all(),
             'established' => (int) config('intenext.established'),
         ]);
     }
@@ -56,11 +58,19 @@ class HomepageController extends Controller
             'stats.*.value' => ['nullable', 'integer', 'min:0', 'max:999999999'],
             'stats.*.suffix' => ['nullable', 'string', 'max:10'],
             'stats.*.is_active' => ['nullable', 'boolean'],
+            'popup_enabled' => ['nullable', 'boolean'],
+            'popup_delay' => ['nullable', 'integer', 'min:0', 'max:30'],
+            'popup_autoclose' => ['nullable', 'integer', 'min:0', 'max:60'],
+            'popup_cooldown' => ['nullable', 'integer', 'min:1', 'max:720'],
         ], [
             'why.*.icon.in' => 'Please choose an icon from the list.',
             'stats.*.label.required' => 'Every statistic needs a label.',
             'stats.*.value.integer' => 'Statistic numbers must be whole numbers.',
             'stats.*.value.min' => 'Statistic numbers cannot be negative.',
+            'popup_delay.max' => 'The popup delay can be at most 30 seconds.',
+            'popup_autoclose.max' => 'The popup can stay open for at most 60 seconds.',
+            'popup_cooldown.min' => 'Show it again after at least 1 hour.',
+            'popup_cooldown.max' => 'Show it again after at most 720 hours (30 days).',
         ]);
 
         // "Why choose" points: a point needs both title and text; at least 3, or none (= use defaults).
@@ -96,14 +106,19 @@ class HomepageController extends Controller
         }
 
         $text = fn(string $key) => trim((string) ($data[$key] ?? '')) === '' ? null : trim((string) $data[$key]);
+        $popupEnabled = $request->boolean('popup_enabled') ? '1' : '0';
 
-        DB::transaction(function () use ($data, $rows, $stats, $text) {
+        DB::transaction(function () use ($data, $rows, $stats, $text, $popupEnabled) {
             WebsiteSetting::putMany([
                 'hero_title' => $text('hero_title'),
                 'hero_subtitle' => $text('hero_subtitle'),
                 'hero_text' => $text('hero_text'),
                 'cta_title' => $text('cta_title'),
                 'cta_text' => $text('cta_text'),
+                'popup_enabled' => $popupEnabled,
+                'popup_delay' => $data['popup_delay'] ?? null,
+                'popup_autoclose' => $data['popup_autoclose'] ?? null,
+                'popup_cooldown' => $data['popup_cooldown'] ?? null,
             ], 'homepage');
 
             $rows
