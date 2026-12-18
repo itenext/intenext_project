@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Models\ServiceCategory;
 use App\Models\Statistic;
 use App\Models\Testimonial;
+use App\Models\TrainingBatch;
 use App\Models\WebsiteSetting;
 use App\Support\SiteDefaults;
 use Illuminate\Contracts\View\View;
@@ -26,6 +27,19 @@ class HomeController extends Controller
 
         $serviceCategories = ServiceCategory::active()
             ->with(['services' => fn($q) => $q->where('is_active', true)->orderBy('sort_order')])
+            ->get();
+
+        // Batches a visitor can still join or has just missed: open, running or full.
+        $trainingBatches = TrainingBatch::query()
+            ->where('is_active', true)
+            ->whereIn('status', ['open', 'running', 'full'])
+            ->whereHas('course', fn($q) => $q->published())
+            ->with('course')
+            ->withCount(['applications as admitted_count' => fn($q) => $q->where('status', 'admitted')])
+            ->orderByRaw("FIELD(status, 'open', 'running', 'full')")
+            ->orderByRaw('start_date IS NULL')
+            ->orderBy('start_date')
+            ->limit(12)
             ->get();
 
         return view('home', [
@@ -45,6 +59,7 @@ class HomeController extends Controller
 
             'projects' => Project::active()->featured()->with('category')->limit(6)->get(),
             'clients' => Client::active()->limit(18)->get(),
+            'trainingBatches' => $trainingBatches,
             'testimonials' => Testimonial::approved()->limit(6)->get(),
             'blogs' => Blog::published()->with('category')->limit(3)->get(),
         ]);
