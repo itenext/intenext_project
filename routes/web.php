@@ -115,6 +115,10 @@ Route::get('/verify/{number}', [CertificateVerifyController::class, 'show'])->mi
 
 Route::view('/employee/login', 'employee.coming-soon')->name('employee.login');
 
+// Cyber security awareness page (alag static page).
+Route::view('/cyber-security-awareness', 'cyber-awareness')->name('cyber.awareness');
+Route::view('/women-cyber-safety-campaign', 'women-campaign')->name('women-campaign');
+
 // SEO landing pages such as /software-company-in-patna. MUST stay last:
 // it matches any single-segment URL, and unknown ones end in a normal 404.
 Route::get('/{slug}', LandingPageController::class)
