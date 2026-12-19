@@ -25,10 +25,10 @@
         ]);
     @endphp
     <script type="application/ld+json">
-                {
-                    !!json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!
-                }
-            </script>
+                    {
+                        !!json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!
+                    }
+                </script>
 @endpush
 
 @include('home._hscroll')
@@ -41,6 +41,7 @@
     @include('home.portfolio')
     @include('home.courses')
     @include('home.cyber-awareness')
+    @include('home.documentaries')
     @include('home.training-batches')
     @include('home.careers')
     <!-- @include('home.stats') -->
